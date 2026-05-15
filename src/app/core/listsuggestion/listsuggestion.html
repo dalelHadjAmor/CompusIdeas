@@ -1,0 +1,61 @@
+<section class="suggestions-page">
+  <div class="container">
+    <h1 class="page-title">Liste des suggestions</h1>
+
+    <div class="search-box">
+      <input
+        type="text"
+        placeholder="Rechercher une suggestion"
+        [(ngModel)]="searchTerm"
+      />
+    </div>
+
+    <div class="suggestions-list">
+      <article class="suggestion-card" *ngFor="let suggestion of filteredSuggestions">
+        <h2 class="suggestion-title">{{ suggestion.title }}</h2>
+
+        <div class="suggestion-meta">
+          <span class="category">{{ suggestion.category }}</span>
+          <span class="date">{{ suggestion.date | date:'dd MMM yyyy' }}</span>
+        </div>
+
+        <p class="suggestion-description">
+          {{ suggestion.description }}
+        </p>
+
+        <div class="status-row">
+          <span [class]="getStatusClass(suggestion.status)">
+            {{ getStatusLabel(suggestion.status) }}
+          </span>
+        </div>
+
+        <div class="actions" *ngIf="suggestion.status !== 'refusee'">
+          <button class="btn btn-like" (click)="likeSuggestion(suggestion)">
+            👍 Like {{ suggestion.nbLikes }}
+          </button>
+
+          <button
+            class="btn btn-favorite"
+            (click)="addToFavorites(suggestion)"
+            [disabled]="isFavorite(suggestion)">
+            ♡ {{ isFavorite(suggestion) ? 'Déjà en favoris' : 'Ajouter aux favoris' }}
+          </button>
+        </div>
+      </article>
+    </div>
+
+    <section class="favorites-section">
+      <h3>Mes favoris</h3>
+
+      <div class="favorites-empty" *ngIf="favorites.length === 0">
+        Aucune suggestion favorite pour le moment.
+      </div>
+
+      <ul class="favorites-list" *ngIf="favorites.length > 0">
+        <li *ngFor="let fav of favorites">
+          {{ fav.title }} — {{ fav.category }}
+        </li>
+      </ul>
+    </section>
+  </div>
+</section>
