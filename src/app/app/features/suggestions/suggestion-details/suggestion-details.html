@@ -1,0 +1,17 @@
+<div class="details-container" *ngIf="selectedSuggestion">
+  <h1>Détail de la suggestion</h1>
+
+  <div class="details-card">
+    <h2>{{ selectedSuggestion.title }}</h2>
+    <p><strong>ID :</strong> {{ selectedSuggestion.id }}</p>
+    <p><strong>Catégorie :</strong> {{ selectedSuggestion.category }}</p>
+    <p><strong>Description :</strong> {{ selectedSuggestion.description }}</p>
+  </div>
+
+  <a routerLink="/suggestions" class="back-link">← Back to list</a>
+</div>
+
+<div class="details-container" *ngIf="!selectedSuggestion">
+  <p>Suggestion introuvable.</p>
+  <a routerLink="/suggestions" class="back-link">← Back to list</a>
+</div>

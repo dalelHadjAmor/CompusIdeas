@@ -1,0 +1,22 @@
+.notfound-page {
+  text-align: center;
+  padding: 70px 20px;
+}
+
+.notfound-page h1 {
+  font-size: 70px;
+  color: #243447;
+  margin-bottom: 10px;
+}
+
+.notfound-page p {
+  font-size: 18px;
+  color: #6b7280;
+  margin-bottom: 20px;
+}
+
+.notfound-page a {
+  color: #2f80ed;
+  text-decoration: none;
+  font-weight: 600;
+}
