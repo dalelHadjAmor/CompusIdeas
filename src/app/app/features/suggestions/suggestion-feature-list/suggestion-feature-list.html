@@ -1,10 +1,18 @@
 <div class="feature-container">
-  <h1>Espace Suggestions (Lazy Loading)</h1>
+  <div class="feature-header">
+    <h1>Suggestions</h1>
+
+    <a routerLink="/suggestions/new" class="add-btn">
+      Ajouter suggestion
+    </a>
+  </div>
 
   <div class="feature-card" *ngFor="let suggestion of suggestions">
     <h2>{{ suggestion.title }}</h2>
     <p><strong>Catégorie :</strong> {{ suggestion.category }}</p>
     <p>{{ suggestion.description }}</p>
+    <p><strong>Status :</strong> {{ suggestion.status }}</p>
+    <p><strong>Likes :</strong> {{ suggestion.nbLikes }}</p>
 
     <a [routerLink]="[suggestion.id]" class="detail-btn">
       Details

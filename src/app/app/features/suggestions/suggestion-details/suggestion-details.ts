@@ -1,13 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-
-interface SuggestionItem {
-  id: number;
-  title: string;
-  category: string;
-  description: string;
-}
+import { Suggestion } from '../../../../models/suggestion';
+import { SuggestionStoreService } from '../suggestion-store.service';
 
 @Component({
   selector: 'app-suggestion-details',
@@ -18,36 +13,15 @@ interface SuggestionItem {
 })
 export class SuggestionDetailsComponent implements OnInit {
   suggestionId!: number;
+  selectedSuggestion?: Suggestion;
 
-  suggestions: SuggestionItem[] = [
-    {
-      id: 1,
-      title: 'Organiser une journée team building',
-      category: 'Événements',
-      description: "Renforcer les liens entre les membres de l'équipe."
-    },
-    {
-      id: 2,
-      title: 'Améliorer le système de réservation',
-      category: 'Technologie',
-      description: 'Ajouter une confirmation automatique.'
-    },
-    {
-      id: 3,
-      title: 'Créer un système de récompenses',
-      category: 'Ressources Humaines',
-      description: 'Valoriser les efforts des employés.'
-    }
-  ];
-
-  selectedSuggestion?: SuggestionItem;
-
-  constructor(private route: ActivatedRoute) {}
+  constructor(
+    private route: ActivatedRoute,
+    private suggestionStore: SuggestionStoreService
+  ) {}
 
   ngOnInit(): void {
     this.suggestionId = Number(this.route.snapshot.paramMap.get('id'));
-    this.selectedSuggestion = this.suggestions.find(
-      s => s.id === this.suggestionId
-    );
+    this.selectedSuggestion = this.suggestionStore.getById(this.suggestionId);
   }
 }
